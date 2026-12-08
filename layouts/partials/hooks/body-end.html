@@ -1,0 +1,10 @@
+<script>
+  // Open the tab named by each default-tab shortcode in place of the tabpane's first tab.
+  // Runs before Docsy restores persisted tabs on DOMContentLoaded, so a reader's saved choice still wins.
+  document.querySelectorAll('.td-default-tab').forEach((marker) => {
+    const tabList = marker.nextElementSibling; // Docsy's tabpane prints its inner output just before its tab list.
+    if (!tabList?.matches('.nav-tabs')) return;
+    const tab = [...tabList.querySelectorAll('.nav-link')].find((button) => button.textContent.trim() === marker.dataset.header);
+    if (tab) bootstrap.Tab.getOrCreateInstance(tab).show();
+  });
+</script>

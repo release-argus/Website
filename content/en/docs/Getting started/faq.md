@@ -28,12 +28,14 @@ This time is not configurable beyond setting the interval of service and has bee
 
 Environment variables in the format `${ENV_VAR}` (e.g. 'abc ${AUTH_TOKEN}'  or just '${ENV_VAR}') can be used in the following fields:
 
+* settings.data.file_read_paths
 * settings.web.basic_auth.password
 * settings.web.basic_auth.username
 * deployed_version.basic_auth.password
 * deployed_version.basic_auth.username
 * deployed_version.headers.\*.key
 * deployed_version.headers.\*.value
+* deployed_version.path
 * deployed_version.url
 * latest_version.access_token
 * latest_version.headers.\*.key

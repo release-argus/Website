@@ -365,13 +365,48 @@ latest_version:
 
 ## Deployed Version
 
-Track the version you have deployed and compare it to the latest_version. `url` or `manual`.
-{{< tabpane text=true right=true >}}
-  {{% tab header="**types**:" disabled=true /%}}
-  {{% tab header="url" %}}
-The following is how you'd define a deployment to automatically track the version of.
+Track the version you have deployed and compare it to the latest_version. The lookup type is `file`, `manual` or `url`.
 
-Environment variables in the format ${ENV_VAR} can be used in the `basic_auth.password`, `basic_auth.username`, `headers.*.key`, `headers.*.value` and `url` fields.
+{{% alert title="Note" %}}
+Environment variables in the format '${ENV_VAR}' can be used in the `path` field of a `file` lookup, and the `basic_auth.password`, `basic_auth.username`, `headers.*.key`, `headers.*.value` and `url` fields of a `url` lookup.
+{{% /alert %}}
+
+{{< tabpane text=true right=true >}}
+  {{< default-tab "url" >}}
+  {{% tab header="**types**:" disabled=true /%}}
+  {{% tab header="file" %}}
+The following is how you'd track the version from a file on the machine running Argus (e.g. a `VERSION` file). The file must be in one of the [`settings.data.file_read_paths`](/docs/config/settings/#file_read_paths).
+```yaml
+service:
+  example:
+    ...
+    deployed_version:
+      type: file
+      path: /opt/app/VERSION          # Absolute path to the file
+      regex: 'version=([0-9.]+)'      # Regex to apply to the file contents
+                                      # (without one, the whole file, trimmed, is the version)
+      regex_template: '$1'            # Template with the RegEx above to change the format of the
+                                      # version tracked ($1 = first submatch, $2 = second, etc...)
+```
+
+The file must be a regular file of at most 1 MiB, and the version found must be at most 1 KiB. `regex` runs on the contents as they are, without trimming, and is limited in complexity (e.g. a large repeat like `(.){1000}` is rejected). Without a `regex_template`, the version is the last submatch of the first match, or the whole match if `regex` has no brackets. `$0` in a `regex_template` is the whole match. A `regex_template` needs a `regex`.
+
+When Argus runs in Docker, mount the file into the container and use its path inside the container, both here and in `file_read_paths`.
+  {{% /tab %}}
+  {{% tab header="manual" %}}
+The following is how you'd manually track the version of a deployment.
+
+```yaml
+service:
+  example:
+    ...
+    deployed_version:
+      type: manual
+      version: "1.2.3"  # Optional version to apply on startup (removed from the YAML on next save)
+```
+  {{% /tab %}}
+  {{% tab header="url" %}}
+The following is how you'd automatically track the version of a deployment.
 ```yaml
 service:
   example:
@@ -406,18 +441,6 @@ Deployed version queries support both GET (default) and POST methods.
 With `method: POST`, you may give a `body: str` to be sent with the request.
 
 With `method: GET`, you may give a `target_header: str` to target a header rather than the response body.
-  {{% /tab %}}
-  {{% tab header="manual" %}}
-The following is how you'd define a deployment to manually track the version of.
-
-```yaml
-service:
-  example:
-    ...
-    deployed_version:
-      type: manual
-      version: "1.2.3"  # Optional version to apply on startup (removed from the YAML on next save)
-```
   {{% /tab %}}
 {{% /tabpane %}}
 

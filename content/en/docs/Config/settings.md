@@ -9,7 +9,7 @@ description: >
 Below are the options available in their default state. These values can be set with environment variables in the format of `ARGUS_<YAML_PATH_UNDER_SETTINGS>`. For example, `ARGUS_DATA_DATABASE_FILE=/opt/argus.db` would set the default database file location to `/opt/argus.db` (`settings.data.database_file`).
 
 {{% alert title="Note" %}}
-Environment variables in the format ${ENV_VAR} can be used in the `settings.web.basic_auth.password` and `settings.web.basic_auth.username` fields.
+Environment variables in the format ${ENV_VAR} can be used in the `settings.data.file_read_paths`, `settings.web.basic_auth.password` and `settings.web.basic_auth.username` fields.
 {{% /alert %}}
 
 config.yml:
@@ -30,6 +30,7 @@ settings:
     timestamps: false # Log with timestamps
   data:
     database_file: data/argus.db # SQLite DB file used to track the state of services
+    file_read_paths: []          # Directories/files that `file` deployed_version lookups may read
     readonly: false              # Disable writes to the config.yml
                                  # (create/edit/delete on the UI will not persist restarts)
   web:
@@ -94,6 +95,21 @@ A password reset does **not** revoke that user's API tokens.
 
 See [Authentication](/docs/help/authentication/) for the permission catalogue, the built-in groups, API tokens and reverse-proxy notes.
 
+## data
+
+### file_read_paths
+A `file` [deployed_version](/docs/config/service/#deployed-version) can only read files within these paths. The list is empty by default, so local file access is off until you set it:
+```yaml
+settings:
+  data:
+    file_read_paths:
+      - /opt/app/VERSION    # A single file
+      - /etc/versions       # Any file below this directory
+      - ${VERSIONS_DIR}/app # Environment variables are expanded
+```
+Each entry must be an absolute path to a directory or a regular file that exists when Argus starts, or the config fails to load. An entry using an environment variable that is set but empty is also rejected, so `${VERSIONS_DIR}/` can't widen to `/`. To set the list with an environment variable, separate the entries with commas: `ARGUS_DATA_FILE_READ_PATHS=/opt/app/VERSION,/etc/versions`. A `file_read_paths` list in the `config.yml` replaces this rather than adding to it.
+
+A symlink is followed only if its target is itself within an allowed path, with one exception: a file entry also follows a symlink at that path to a file in the same directory or below it, so a file that is swapped by symlink (e.g. a Kubernetes ConfigMap) keeps working. Anyone who can write to that directory can therefore point the entry at another file there.
 
 ## web
 
