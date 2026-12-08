@@ -6,7 +6,7 @@ description: >
   Configure global notifiers that can be used by any Service.
 ---
 
-We are running [Shoutrrr 0.25](https://shoutrrr.nickfedor.com/v0.25.0/services/overview/), which supports sending notifications to the services listed below.
+We are running [Shoutrrr 0.26](https://shoutrrr.nickfedor.com/v0.26.0/services/overview/), which supports sending notifications to the services listed below.
 
 The 'URL Fields' go under `url_fields` and 'Query/Param Props' go under `params`.
 
@@ -19,7 +19,7 @@ Environment variables in the format '${ENV_VAR}' can be used in the `options.*`,
 {{% /alert %}}
 
 {{% alert title="Renamed params" %}}
-For Shoutrrr 0.25, Argus renames these when it loads the config, logging a deprecation warning for each:
+Since Shoutrrr 0.25, Argus renames these when it loads the config, logging a deprecation warning for each:
 
 - bark: `Scheme` becomes `DisableTLS` (`http` = `yes`, `https` = `no`)
 - gotify: `InsecureSkipVerify` becomes `SkipTLSVerify`
@@ -32,6 +32,8 @@ For Shoutrrr 0.25, Argus renames these when it loads the config, logging a depre
 
 {{% alert title="Note" %}}
 When the config loads, Argus logs a warning for a notifier whose URL Shoutrrr rejects, and that notifier fails each send. It also logs any `params` the notifier's type does not support, and leaves them out of each send.
+
+A yes/no param, such as `DisableTLS` or `SkipTLSVerify`, must be `yes` or `no` (`true`/`false`, `y`/`n` and `1`/`0` also work, in any case), or the config is rejected. This is checked after any `${ENV_VAR}` is expanded.
 {{% /alert %}}
 
 The config for each of these is laid out in the format of
@@ -84,7 +86,7 @@ For further guidance and other helpful examples on the templating used, start by
 {{< tabpane text=true right=true >}}
   {{% tab header="**types**:" disabled=true /%}}
   {{% tab header="bark" %}}
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/bark/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/bark/)
 
   ```yaml
   notify:
@@ -112,7 +114,7 @@ For further guidance and other helpful examples on the templating used, start by
   - As of writing, Discord Webhooks are in the format of `https://discord.com/api/webhooks/WEBHOOK_ID/TOKEN` (`<Server Settings> - <Integrations> - <Webhooks>`)
   - Mentions in the message (`@everyone`, `@here`, `<@&ROLE_ID>`) only ping when listed in `Mentions`.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/discord/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/discord/)
 
   ```yaml
   notify:
@@ -143,7 +145,7 @@ For further guidance and other helpful examples on the templating used, start by
   - Post to any HTTP endpoint.
   - `Headers`, `JSON_Payload_Vars` and `Query_Vars` each take a JSON map as a string.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/specialized/generic/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/specialized/generic/)
 
   ```yaml
   notify:
@@ -173,7 +175,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="googlechat" %}}
   - Example Google Chat incoming Webhook URL `https://chat.googleapis.com/v1/spaces/ FOO /messages?key= bar &token= baz`
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/googlechat/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/googlechat/)
 
   ```yaml
   notify:
@@ -188,7 +190,7 @@ For further guidance and other helpful examples on the templating used, start by
   - Create an application on the Gotify Web UI, and use that URL with the token for the application you make.
   - The token must be an application token (15 characters starting with `A`, or starting with `gtfya.`). Client tokens are rejected when the config loads.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/gotify/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/gotify/)
 
   ```yaml
   notify:
@@ -203,7 +205,7 @@ For further guidance and other helpful examples on the templating used, start by
   #   params:
   #     Extras: ''
   #     DisableTLS: no          # Send over HTTP instead of HTTPS
-  #     Priority: 0
+  #     Priority: 0             # Any integer, higher being more important
   #     SkipTLSVerify: no       # Whether to skip TLS certificate verification
   #     Title: Argus            # Notification title
   #     UseHeader: yes          # Send the token in the X-Gotify-Key header instead of the URL query
@@ -212,7 +214,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="homeassistant" %}}
   - Create a **Long-Lived Access Token** at the bottom of your Home Assistant profile page (`<Profile> - <Security>`).
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/homeassistant/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/homeassistant/)
 
   ```yaml
   notify:
@@ -234,7 +236,7 @@ For further guidance and other helpful examples on the templating used, start by
   ```
   {{% /tab %}}
   {{% tab header="ifttt" %}}
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/ifttt/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/ifttt/)
 
   ```yaml
   notify:
@@ -260,7 +262,7 @@ For further guidance and other helpful examples on the templating used, start by
   - Your `deviceId` is shown in the top
   - Click **Show** next to `API Key` to see your key
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/join/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/join/)
 
   ```yaml
   notify:
@@ -279,7 +281,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="lark" %}}
   - Add a **Custom Bot** to your Lark/Feishu group, and copy the token from the end of its webhook URL (`.../open-apis/bot/v2/hook/TOKEN`).
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/lark/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/lark/)
 
   ```yaml
   notify:
@@ -296,7 +298,7 @@ For further guidance and other helpful examples on the templating used, start by
   ```
   {{% /tab %}}
   {{% tab header="matrix" %}}
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/matrix/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/matrix/)
 
   ```yaml
   notify:
@@ -320,7 +322,7 @@ For further guidance and other helpful examples on the templating used, start by
 
   Example Mattermost Webhook - `https://mattermost.example.io/hooks/TOKEN`
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/mattermost/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/mattermost/)
 
   ```yaml
   notify:
@@ -344,7 +346,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="mqtt" %}}
   - Publishes to an MQTT 5 broker, over TLS unless `DisableTLS: yes` is set.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/mqtt/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/mqtt/)
 
   ```yaml
   notify:
@@ -369,7 +371,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="notifiarr" %}}
   - Get your API key from your [Notifiarr account](https://notifiarr.com/) settings page.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/notifiarr/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/notifiarr/)
 
   ```yaml
   notify:
@@ -387,7 +389,7 @@ For further guidance and other helpful examples on the templating used, start by
   ```
   {{% /tab %}}
   {{% tab header="ntfy" %}}
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/ntfy/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/ntfy/)
 
   ```yaml
   notify:
@@ -421,7 +423,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="opsgenie" %}}
   Go to `<Settings> - <Integration List> - <API>`
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/incident/opsgenie/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/incident/opsgenie/)
 
   ```yaml
   notify:
@@ -456,7 +458,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="pagerduty" %}}
   - Add an **Events API v2** integration to a PagerDuty service, and copy its integration key (32 hex characters).
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/incident/pagerduty/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/incident/pagerduty/)
 
   ```yaml
   notify:
@@ -483,7 +485,7 @@ For further guidance and other helpful examples on the templating used, start by
   - Get your `token` by creating an **Access Token** at https://www.pushbullet.com/#settings/account
   - Get your `targets` by going to https://www.pushbullet.com/#devices. Click on the device on the left pane and the URL should change to https://www.pushbullet.com/#devices/\<TARGET\>
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/pushbullet/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/pushbullet/)
 
   ```yaml
   notify:
@@ -504,7 +506,7 @@ For further guidance and other helpful examples on the templating used, start by
 
   In the device list, the Name column is the field used to refer to your devices
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/pushover/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/pushover/)
 
   ```yaml
   notify:
@@ -528,7 +530,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="rocketchat" %}}
   Example URL `username@host:port/TOKEN_A/TOKEN_B[/CHANNEL]`
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/rocketchat/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/rocketchat/)
 
   ```yaml
   notify:
@@ -548,7 +550,7 @@ For further guidance and other helpful examples on the templating used, start by
   ```
   {{% /tab %}}
   {{% tab header="shoutrrr" %}}
-  Pass a raw [Shoutrrr URL](https://shoutrrr.nickfedor.com/v0.25.0/services/overview/) through directly. Use this for any service that doesn't have its own tab above (e.g. `xmpps://` for XMPP over implicit TLS), or when you'd rather build the URL yourself.
+  Pass a raw [Shoutrrr URL](https://shoutrrr.nickfedor.com/v0.26.0/services/overview/) through directly. Use this for any service that doesn't have its own tab above (e.g. `xmpps://` for XMPP over implicit TLS), or when you'd rather build the URL yourself.
 
   ```yaml
   notify:
@@ -562,7 +564,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="signal" %}}
   - Sends through a [signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-api) server.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/signal/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/signal/)
 
   ```yaml
   notify:
@@ -587,7 +589,7 @@ For further guidance and other helpful examples on the templating used, start by
   ```
   {{% /tab %}}
   {{% tab header="signalgrid" %}}
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/push/signalgrid/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/push/signalgrid/)
 
   ```yaml
   notify:
@@ -620,7 +622,7 @@ For further guidance and other helpful examples on the templating used, start by
   - e.g. https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX
   - becomes 'hook:T00000000-B00000000-XXXXXXXXXXXXXXXXXXXXXXXX
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/slack/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/slack/)
 
   ```yaml
   notify:
@@ -643,7 +645,7 @@ For further guidance and other helpful examples on the templating used, start by
   - Addresses need a domain (e.g. `root@localhost`, not `root`).
   - For OAuth2, set `Auth: OAuth2` and either put the access token in `Password`, or set `ClientID`, `TokenURL` and `ClientSecret` and/or `RefreshToken` for Shoutrrr to fetch one.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/email/smtp/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/email/smtp/)
 
   ```yaml
   notify:
@@ -684,7 +686,7 @@ For further guidance and other helpful examples on the templating used, start by
 
   - The URL must keep its `sig` query parameter, and its host must be `*.logic.azure.com` (or `.us`/`.cn`) or `*.environment.api.powerplatform.com`.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/teams/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/teams/)
 
   ```yaml
   notify:
@@ -705,7 +707,7 @@ For further guidance and other helpful examples on the templating used, start by
       - `chat_id` is required for private channels/group chats/private chats. To get the ID, you can forward a message (from the target chat) to [@UserInfoBot](https://t.me/userinfobot) or [@JsonDumpBot](https://t.me/jsondumpbot) and view it at `Id` and `message.forward_from_chat.id` from those bots respectively.
       - (The above bots are created and hosted by [@nadam](https://github.com/nadam) and their sources are available to view at [nadam/userinfobot](https://github.com/nadam/userinfobot) and [nadam/jsondumpbot](https://github.com/nadam/jsondumpbot))
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/telegram/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/telegram/)
 
   ```yaml
   notify:
@@ -727,7 +729,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="twilio" %}}
   - SMS through Twilio. Find the Account SID (`AC` + 32 hex characters) and Auth Token on the Twilio Console.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/sms/twilio/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/sms/twilio/)
 
   ```yaml
   notify:
@@ -748,7 +750,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="wecom" %}}
   - Add a **Group Bot** to a WeCom group chat, and copy the `key=` value from its webhook URL.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/wecom/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/wecom/)
 
   ```yaml
   notify:
@@ -766,7 +768,7 @@ For further guidance and other helpful examples on the templating used, start by
   - Connects with STARTTLS. For implicit TLS (`xmpps://`), use the `shoutrrr` type with a raw URL.
   - At least one of `To` or `Rooms` is required.
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/xmpp/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/xmpp/)
 
   ```yaml
   notify:
@@ -791,7 +793,7 @@ For further guidance and other helpful examples on the templating used, start by
   {{% tab header="zulip" %}}
   Zulip Chat
 
-  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.25.0/services/chat/zulip/)
+  [Shoutrrr docs](https://shoutrrr.nickfedor.com/v0.26.0/services/chat/zulip/)
 
   ```yaml
   notify:
