@@ -1,0 +1,10 @@
+{{- /* Sets the tab a tabpane opens on, by header: {{< default-tab "url" >}} inside the tabpane.
+  Docsy's tabpane prints its inner output just before its tab list; partials/hooks/body-end.html does the switch. */ -}}
+{{- if not (and .Parent (eq .Parent.Name "tabpane")) -}}
+  {{- errorf "Shortcode %q must be inside a %q block. Error position: %s" .Name "tabpane" .Position -}}
+{{- end -}}
+{{- with .Get 0 -}}
+<span class="td-default-tab" data-header="{{ . }}" hidden></span>
+{{- else -}}
+  {{- errorf "Shortcode %q needs the header of the tab to open, e.g. {{< %s \"url\" >}}. Error position: %s" $.Name $.Name $.Position -}}
+{{- end -}}

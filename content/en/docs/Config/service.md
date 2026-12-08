@@ -372,6 +372,7 @@ Environment variables in the format '${ENV_VAR}' can be used in the `path` field
 {{% /alert %}}
 
 {{< tabpane text=true right=true >}}
+  {{< default-tab "url" >}}
   {{% tab header="**types**:" disabled=true /%}}
   {{% tab header="file" %}}
 The following is how you'd track the version from a file on the machine running Argus (e.g. a `VERSION` file). The file must be in one of the [`settings.data.file_read_paths`](/docs/config/settings/#file_read_paths).
