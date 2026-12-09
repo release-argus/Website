@@ -91,7 +91,7 @@ service:
 
 ## Latest Version
 
-Source to query for the latest version - `forgejo`, `github` or `url`.
+Source to query for the latest version - `forgejo`, `github` or `url`. A lookup without a `type` uses [`defaults.service.latest_version.type`](/docs/config/defaults) (`github` unless set), and follows it if that default changes.
 
 {{% alert title="Note" %}}
 Environment variables in the format '${ENV_VAR}' can be used in the `url`, `host`, `access_token`, `headers.*.key`, `headers.*.value`, `require.docker.image`, `require.docker.tag`, `require.docker.auth.token` and `require.docker.auth.username` fields.
@@ -365,7 +365,7 @@ latest_version:
 
 ## Deployed Version
 
-Track the version you have deployed and compare it to the latest_version. The lookup type is `file`, `manual` or `url`.
+Track the version you have deployed and compare it to the latest_version. The lookup type is `file`, `manual` or `url`. A lookup without a `type` uses [`defaults.service.deployed_version.type`](/docs/config/defaults) (`url` unless set), and follows it if that default changes. The `file` and `url` lookups also take their unset fields from [`defaults.service.deployed_version.file` and `.url`](/docs/config/defaults).
 
 {{% alert title="Note" %}}
 Environment variables in the format '${ENV_VAR}' can be used in the `path` field of a `file` lookup, and the `basic_auth.password`, `basic_auth.username`, `headers.*.key`, `headers.*.value` and `url` fields of a `url` lookup.
