@@ -18,7 +18,7 @@ defaults:
       interval: 10m              # How often to query for new releases
       semantic_versioning: true  # Whether to enforce semantic versioning (required to not alert on new patches for old versions)
     latest_version:
-      type: github  # Default lookup type for new services (forgejo/github/url)
+      type: github  # Lookup type for services that omit `latest_version.type` (forgejo/github/url)
       common:
         require:
           docker:
@@ -49,9 +49,17 @@ defaults:
         use_prerelease: false  # Whether 'prerelease' releases are matched
       url:
         allow_invalid_certs: false  # Whether invalid HTTPS certs are allowed in queries
-    deployed_version:             # Get the `current_version` from a deployed service
-      type: url                   # Default lookup type for new services (file/manual/url)
-      allow_invalid_certs: false  # Accept invalid HTTPS certs/not
+    deployed_version:  # Get the `current_version` from a deployed service
+      type: url        # Lookup type for services that omit `deployed_version.type` (file/manual/url)
+      file:
+        regex: ''           # RegEx to apply to the file contents
+        regex_template: ''  # Template with the RegEx to change the format of the version tracked
+      url:
+        allow_invalid_certs: false  # Accept invalid HTTPS certs/not
+        method: GET                 # HTTP Method (GET/POST)
+        headers:                    # Headers to send to the URL, for services with none of their own
+          - key: Authorization
+            value: 'Bearer <API_KEY>'
     dashboard:
       auto_approve: false  # Whether approval is required on the web UI for sending the new release Webhooks
 ```
@@ -64,6 +72,23 @@ The Amazon ECR Public Gallery (`ecr`) uses anonymous auth, so it has no `registr
 
 {{% alert title="Note" %}}
 A `forgejo` instance can also be named by environment variable - the name sits inside the variable, between `HOST` and the field it sets, so `ARGUS_SERVICE_LATEST_VERSION_FORGEJO_HOST_CODEBERG_ACCESS_TOKEN=TOKEN` sets `host.codeberg.access_token` and creates the `codeberg` entry if the `config.yml` does not already have one. Names are matched case-insensitively, and one named only by environment variable is stored lower-cased.
+{{% /alert %}}
+
+{{% alert title="Note" %}}
+The `deployed_version` defaults apply to lookups of their type: `file` to `file` lookups and `url` to `url` lookups. Each field falls back on its own, so a service can set its own `regex` and still take the default `regex_template`. A `regex_template` default applies to every `file` lookup with a `regex` (its own or the default). A service can replace it with its own, but cannot turn it off. Without any `regex`, it is ignored.
+
+A service with any `headers` of its own sends only those; they replace the default `headers` rather than adding to them. The default `headers` can only be set in the `config.yml`, not by environment variable, and support `${ENV_VAR}` in their `key` and `value`.
+{{% /alert %}}
+
+{{% alert title="Deprecated" %}}
+These `deployed_version` defaults have moved under `url`:
+
+- `defaults.service.deployed_version.allow_invalid_certs` → `defaults.service.deployed_version.url.allow_invalid_certs`
+- `defaults.service.deployed_version.method` → `defaults.service.deployed_version.url.method`
+- `ARGUS_SERVICE_DEPLOYED_VERSION_ALLOW_INVALID_CERTS` → `ARGUS_SERVICE_DEPLOYED_VERSION_URL_ALLOW_INVALID_CERTS`
+- `ARGUS_SERVICE_DEPLOYED_VERSION_METHOD` → `ARGUS_SERVICE_DEPLOYED_VERSION_URL_METHOD`
+
+Argus moves them when it loads the config, and logs a deprecation warning for each.
 {{% /alert %}}
 
 #### **notify** portion
