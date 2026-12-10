@@ -44,6 +44,10 @@ settings:
       password: ''        # Basic auth password, e.g. `test123`
     disabled_routes: []   # API Routes to disable
     trusted_proxies: []   # Proxy IPs/CIDRs whose forwarded headers are trusted
+    #dashboard:
+    #  table:
+    #    column_order: []   # Default column order
+    #    hidden_columns: [] # Columns hidden by default
     favicon:
       png: ''  # Override /apple-touch-icon.png (e.g. https://example.com/apple-touch-icon.png)
       svg: ''  # Override /favicon.svg (e.g. https://example.com/favicon.svg)
@@ -112,6 +116,38 @@ Each entry must be an absolute path to a directory or a regular file that exists
 A symlink is followed only if its target is itself within an allowed path, with one exception: a file entry also follows a symlink at that path to a file in the same directory or below it, so a file that is swapped by symlink (e.g. a Kubernetes ConfigMap) keeps working. Anyone who can write to that directory can therefore point the entry at another file there.
 
 ## web
+
+### dashboard.table
+
+Set installation-wide defaults for the dashboard's table layout:
+
+```yaml
+settings:
+  web:
+    dashboard:
+      table:
+        column_order: [id, icon, latest_version, state]
+        hidden_columns: [deployed_version, deployed_version_timestamp]
+```
+
+The column IDs are `icon`, `id`, `name`, `deployed_version`,
+`deployed_version_timestamp`, `latest_version`, `latest_version_timestamp`,
+`last_queried`, `state`, and `actions`. An ID may appear only once in each
+list, and at least one column must remain visible. Missing order entries are
+inserted at their normal positions, so new columns remain available after an
+upgrade. Columns not listed in `hidden_columns` start visible. An explicit
+empty `column_order` uses the built-in order; an empty `hidden_columns` hides
+nothing.
+
+Set the lists through `ARGUS_WEB_DASHBOARD_TABLE_COLUMN_ORDER` and
+`ARGUS_WEB_DASHBOARD_TABLE_HIDDEN_COLUMNS` as comma-separated IDs. Each YAML
+list takes precedence over its corresponding environment default.
+
+Browser-local column choices override these installation defaults. A browser
+that already has choices saved may not show a new default until **Reset
+columns** is selected. Reset returns configured lists to their installation
+defaults; where `hidden_columns` is not configured, it retains the usual
+automatic hiding of empty columns.
 
 ### trusted_proxies
 Behind a reverse proxy, list the proxy's IP addresses or CIDR ranges so Argus knows whose forwarded headers to believe:
