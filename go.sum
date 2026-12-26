@@ -3,3 +3,4 @@ github.com/divinerites/plausible-hugo v1.22.2/go.mod h1:cxr+YB3FUwbLon8KCs4pV4An
 github.com/divinerites/plausible-hugo/v2 v2.0.1/go.mod h1:9MdYysUqtLBLl9SO1ys5CN30kK78pjdMiUeYlddKNA4=
 github.com/docsy/docsy/theme v0.18.1 h1:EziwqSluJlVYtV84+l9hrdpIwkNopBxjJ8dhpidjcfo=
 github.com/docsy/docsy/theme v0.18.1/go.mod h1:9SfRupN4s/a/PKbXmDHXYo9L+CQI+sokXbXuOxUR91E=
+github.com/docsy/docsy/theme v0.19.0/go.mod h1:9SfRupN4s/a/PKbXmDHXYo9L+CQI+sokXbXuOxUR91E=
